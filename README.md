@@ -5,7 +5,7 @@ An interactive dashboard that trains multiple mortgage-denial classifiers on
 standard fairness metrics - built to explore how "accurate" models can still
 systematically disadvantage protected groups.
 
-**[Live demo →](#)** *(add your Streamlit Cloud link here after deploying)*
+**[Live demo →](#)** https://loan-bias-detection-hharswhj4jereulft4frab.streamlit.app/
 
 ## Why this project
 
