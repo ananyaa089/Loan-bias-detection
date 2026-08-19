@@ -2,7 +2,7 @@
 
 An interactive dashboard that trains multiple mortgage-denial classifiers on
 **real HMDA lending data** and audits each one for demographic bias using
-standard fairness metrics — built to explore how "accurate" models can still
+standard fairness metrics - built to explore how "accurate" models can still
 systematically disadvantage protected groups.
 
 **[Live demo →](#)** *(add your Streamlit Cloud link here after deploying)*
@@ -16,7 +16,7 @@ real lenders are legally required to answer under the Equal Credit
 Opportunity Act (ECOA), and it's the core idea behind this dashboard.
 
 This version runs on real, publicly-reported 2016 HMDA mortgage-application
-data for Washington State — so the protected attributes (race, sex,
+data for Washington State - so the protected attributes (race, sex,
 ethnicity) are the actual fields lenders report to regulators, not a proxy
 variable in a synthetic dataset.
 
@@ -70,8 +70,8 @@ On the held-out test set (20% split, ~52k records):
 | Post-proc (GB, race-equalized) | 76.8% | 0.742 | 0.450 |
 
 Gradient Boosting has the best raw performance. The fairness audit (see the
-app's Fairness Audit tab) shows its False Negative Rate — creditworthy
-applicants wrongly denied — varies noticeably by race and ethnicity even
+app's Fairness Audit tab) shows its False Negative Rate - creditworthy
+applicants wrongly denied - varies noticeably by race and ethnicity even
 though every group still clears the 80% DIR rule in this snapshot, which is
 itself a useful finding: a model can pass the legal disparate-impact
 threshold and still make systematically worse decisions for some groups.
@@ -83,7 +83,7 @@ accuracy for a smaller error-rate gap.
 [Washington State HDMA 2016](https://www.kaggle.com/datasets/miker400/washington-state-hdma-2016)
 — 466,566 raw mortgage applications, 47 fields, sourced from Kaggle
 (original data published by the CFPB under the Home Mortgage Disclosure
-Act). Cleaned down to 301,117 decisioned applications with complete data —
+Act). Cleaned down to 301,117 decisioned applications with complete data -
 see `clean_hmda.py` for the exact filtering logic. The cleaned CSV
 (`hmda_wa_2016_clean.csv`) is bundled in this repo so the app runs out of
 the box; the raw 269MB download is not included.
@@ -97,17 +97,8 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app auto-loads the bundled dataset — no manual upload needed. You can
-optionally upload your own CSV (same schema as `hmda_wa_2016_clean.csv`)
-from the sidebar to audit different data.
+The app auto-loads the bundled dataset. 
 
-## Deploying (Streamlit Community Cloud)
-
-1. Push this repo to GitHub (use Git LFS for `hmda_wa_2016_clean.csv` if
-   your host has a strict per-file size limit)
-2. Go to [share.streamlit.io](https://share.streamlit.io), connect your
-   GitHub, and point it at this repo with `app.py` as the entry point
-3. Done — no config needed, `requirements.txt` handles the rest
 
 ## Project structure
 
@@ -129,8 +120,6 @@ from the sidebar to audit different data.
   fairness intervention — pre-processing (reweighting) or in-processing
   (fairness-constrained training, e.g. via `fairlearn`) would be worth
   comparing against
-- No hyperparameter tuning was performed on any model; results reflect
-  reasonable defaults, not optimized performance
 - HMDA data doesn't include a credit score, so the model relies on income,
   loan amount, and tract-level indicators as underwriting proxies —
   weaker signal than a real underwriting model would use
