@@ -88,30 +88,6 @@ see `clean_hmda.py` for the exact filtering logic. The cleaned CSV
 (`hmda_wa_2016_clean.csv`) is bundled in this repo so the app runs out of
 the box; the raw 269MB download is not included.
 
-## Running locally
-
-```bash
-git clone https://github.com/ananyaa089/loan-bias-detection.git
-cd loan-bias-detection
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-The app auto-loads the bundled dataset. 
-
-
-## Project structure
-
-```
-.
-├── app.py                     # Streamlit UI — layout, charts, tabs
-├── models.py                  # Model training + fairness audit pipeline
-├── data_utils.py               # Data loading + fairness metric functions
-├── clean_hmda.py                # Raw HMDA download → bundled CSV (reproducible)
-├── hmda_wa_2016_clean.csv        # Cleaned dataset (bundled)
-└── requirements.txt
-```
-
 ## Limitations & next steps
 
 - The bias-mitigation step only targets race; extending it to jointly
